@@ -38,6 +38,8 @@ interface Enemy {
 interface Bullet { x: number; y: number }
 interface Particle { x: number; y: number; vx: number; vy: number; life: number; c: string }
 
+import { MESSAGES } from './messages.ts';
+
 export const W = 360;
 export const H = 540;
 const DURATION = 60;
@@ -51,16 +53,6 @@ const C = {
   dim: 'rgba(232, 232, 232, 0.55)',
   green: '#05D991',
   black: '#000000',
-};
-
-/** Messages shown when an obstacle hits the player. */
-const MESSAGES: Record<Exclude<Kind, 'coffee'>, string> = {
-  bug: "IT'S NOT A FEATURE. IT'S A BUG.",
-  deadline: 'THE DEADLINE WAS YESTERDAY.',
-  request: 'CAN YOU MAKE IT POP?',
-  change: 'JUST ONE MORE CHANGE.',
-  pixel: 'PIXEL PERFECT OR NOTHING.',
-  feedback: 'BACK TO THE DRAWING BOARD.',
 };
 
 const POINTS: Record<Kind, number> = { bug: 10, deadline: 15, feedback: 20, pixel: 10, change: 25, request: 40, coffee: 0 };
