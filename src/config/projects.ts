@@ -79,9 +79,8 @@ export const projects: Project[] = [
     type: PERSONAL,
     year: null,
     summary: {
-      draft: true,
-      en: 'Case study in preparation.',
-      es: 'Caso de estudio en preparación.',
+      en: 'Design for a company dedicated to artificial intelligence engineering, with a modern style.',
+      es: 'Diseño de una compañía dedicada a la ingeniería de inteligencia artificial, con un estilo moderno.',
     },
     cover: {
       file: 'Projecte_QUANTEXLabs.png',
