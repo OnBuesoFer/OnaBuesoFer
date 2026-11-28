@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { graphicProjects, minSlots, type GraphicProject } from '../../config/graphic.ts';
-import { useL, useT } from '../../lib/i18n.tsx';
+import { useL, useLang, useT } from '../../lib/i18n.tsx';
+import { Link, href, routePath } from '../../lib/router.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { ProjectPicture } from '../ui/ProjectPicture.tsx';
 import { SectionHead } from '../ui/SectionHead.tsx';
@@ -32,7 +33,7 @@ export function GraphicGallery({ index }: { index: string }) {
             <li key={p.id} className="gfx__item reveal" style={{ ['--d' as string]: `${n * 80}ms` }}>
               <button type="button" className="gfx__card" onClick={(e) => { trigger.current = e.currentTarget; setActive({ project: p, i: 0 }); }} aria-haspopup="dialog">
                 <span className="gfx__media">
-                  <ProjectPicture image={p.images[0]!} className="gfx__img" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw" decorative />
+                  <ProjectPicture image={p.images[0]!} className="gfx__img" sizes="(min-width: 768px) 46vw, 92vw" decorative />
                   <span className="gfx__view label"><Icon name="arrow-ne" size={14} /> {g.view}</span>
                 </span>
                 <span className="gfx__meta">
@@ -41,8 +42,9 @@ export function GraphicGallery({ index }: { index: string }) {
                     {String(p.images.length).padStart(2, '0')} {p.images.length === 1 ? g.piece : g.pieces}
                   </span>
                 </span>
-                <span className="gfx__desc">{l(p.description)}</span>
+                <Description text={l(p.description)} />
               </button>
+              <FullProject project={p} />
             </li>
           ))}
           {Array.from({ length: placeholders }, (_, n) => (
@@ -66,6 +68,25 @@ export function GraphicGallery({ index }: { index: string }) {
         />
       )}
     </section>
+  );
+}
+
+/** Description split in paragraphs (spans: the card is a button). */
+function Description({ text }: { text: string }) {
+  return <span className="gfx__desc">{text.split('\n').map((line, i) => <span key={i}>{line}</span>)}</span>;
+}
+
+/** Link to the project's own page, when it has one. */
+function FullProject({ project }: { project: GraphicProject }) {
+  const t = useT();
+  const l = useL();
+  const lang = useLang();
+  if (!project.tech) return null;
+  return (
+    <Link href={href(routePath({ name: 'tech', lang, slug: project.tech }))} className="gfx__full label">
+      <span className="link-u">{t.services.graphic.full}</span> <Icon name="arrow-right" size={14} />
+      <span className="sr-only">: {l(project.title)}</span>
+    </Link>
   );
 }
 
@@ -130,7 +151,7 @@ function Viewer({ state, onChange, onClose }: {
           <button type="button" className="icon-btn" onClick={() => go(1)} aria-label={g.next}><Icon name="arrow-right" size={18} /></button>
         </div>
       )}
-      <p className="viewer__desc">{l(project.description)}</p>
+      <div className="viewer__desc"><div className="viewer__text" tabIndex={0}><Description text={l(project.description)} /></div><FullProject project={project} /></div>
       <p className="sr-only" aria-live="polite">{l(img.alt)}</p>
     </dialog>
   );

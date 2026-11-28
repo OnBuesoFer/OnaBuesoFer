@@ -80,6 +80,28 @@ npm run dev        # also generates the responsive images
 Missing values (e.g. a social profile URL set to `null`) render as visible **PENDING** markers and are
 never turned into fake links.
 
+### Editorial TECH template (`/tech/<slug>/`)
+
+A data-driven layout for hardware / electronics / systems projects. One project = one object:
+
+1. Put the images in `src/media/tech/<slug>/` (WebP sizes and halftones are generated automatically).
+2. Duplicate `src/config/tech/pulso-16.ts`, change the data and register it in `src/config/tech/index.ts`.
+3. Reorder, repeat or drop `modules` freely: `index`, `split`, `spread`, `sandwich`, `figure`, `posters`, `drawing`.
+   The model is documented in `src/types/tech.ts`. Text accepts `*serif italic*`, `~muted~` and `\n`.
+
+`demo: true` keeps a project out of the sitemap and adds `noindex`. `/tech/pulso-16/` is linked from the graphic design gallery (`tech` in `src/config/graphic.ts`).
+New colours (ivory, red) exist only inside `.tx`; brand green stays reserved for interaction.
+
+**Export to PNG / JPG** (first time only: `npx playwright install chromium`):
+
+```bash
+npm run export:tech                                  # pulso-16, Spanish: desktop, tablet, mobile + every section
+npm run export:tech -- pulso-16 --lang=en --only=movil --format=jpg
+```
+
+Files land in `exports/<slug>/` (git-ignored). Options are listed at the top of `scripts/export-tech.mjs`.
+The demo product shots are rendered by `scripts/tech-demo/render-assets.mjs` (own GLSL path tracer, needs a GPU).
+
 ### Add an image to a service
 
 Put the file in `src/media/projectes/` and reference it in `src/config/services.ts`:

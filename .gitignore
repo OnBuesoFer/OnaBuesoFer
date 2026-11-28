@@ -9,6 +9,9 @@ dist-ssr/
 # Generated responsive images (rebuilt by `npm run images`)
 public/generated/
 
+# Exported PNG/JPG (npm run export:tech)
+exports/
+
 # Environment
 .env
 .env.*

@@ -16,6 +16,7 @@ export type Route =
   | { name: 'services'; lang: Lang }
   | { name: 'service'; lang: Lang; slug: ServiceSlug }
   | { name: 'lab'; lang: Lang; slug: LabSlug }
+  | { name: 'tech'; lang: Lang; slug: string }
   | { name: 'notfound'; lang: Lang };
 
 export const LEGAL_SLUGS = ['privacy', 'legal-notice'] as const;
@@ -51,6 +52,7 @@ export function parseRoute(pathname: string): Route {
   if (parts.length === 2 && parts[0] === 'lab' && (LAB_SLUGS as readonly string[]).includes(parts[1]!)) return { name: 'lab', lang, slug: parts[1] as LabSlug };
   if (parts.length === 1 && (LEGAL_SLUGS as readonly string[]).includes(parts[0]!)) return { name: 'legal', lang, slug: parts[0] as LegalSlug };
   if (parts.length === 2 && parts[0] === 'work' && parts[1]) return { name: 'project', lang, slug: parts[1] };
+  if (parts.length === 2 && parts[0] === 'tech' && parts[1]) return { name: 'tech', lang, slug: parts[1] };
   return { name: 'notfound', lang };
 }
 
@@ -58,6 +60,7 @@ export function parseRoute(pathname: string): Route {
 export function routePath(r: Route): string {
   const prefix = r.lang === 'en' ? '/en' : '';
   if (r.name === 'project') return `${prefix}/work/${r.slug}/`;
+  if (r.name === 'tech') return `${prefix}/tech/${r.slug}/`;
   if (r.name === 'legal') return `${prefix}/${r.slug}/`;
   if (r.name === 'services') return `${prefix}/${SERVICES_SLUG}/`;
   if (r.name === 'lab') return `${prefix}/lab/${r.slug}/`;

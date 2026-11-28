@@ -21,6 +21,7 @@ interface ServerModule {
   SERVICES_SLUG: string;
   SERVICE_SLUGS: readonly string[];
   LAB_SLUGS: readonly string[];
+  techProjects: { slug: string; demo?: boolean }[];
   site: { url: string };
 }
 
@@ -37,6 +38,8 @@ for (const slug of mod.LEGAL_SLUGS) esRoutes.push(`/${slug}/`);
 esRoutes.push(`/${mod.SERVICES_SLUG}/`);
 for (const slug of mod.SERVICE_SLUGS) esRoutes.push(`/${mod.SERVICES_SLUG}/${slug}/`);
 for (const slug of mod.LAB_SLUGS) esRoutes.push(`/lab/${slug}/`);
+for (const p of mod.techProjects) esRoutes.push(`/tech/${p.slug}/`);
+const hidden = mod.techProjects.filter((p) => p.demo).map((p) => `/tech/${p.slug}/`); // demos: prerendered, not in the sitemap
 const routes = [...esRoutes, ...esRoutes.map((r) => `/en${r}`)];
 
 function page(route: string): string {
@@ -76,6 +79,7 @@ const siteUrl = (process.env.SITE_URL || mod.site.url || '').replace(/\/$/, '');
 if (siteUrl) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = routes
+    .filter((r) => !hidden.some((h) => r.endsWith(h)))
     .map((r) => `  <url><loc>${siteUrl}${BASE.replace(/\/$/, '')}${r}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n');
   writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);

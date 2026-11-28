@@ -8,7 +8,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "images": "node scripts/optimize-images.ts",
+    "images": "node scripts/optimize-images.ts && node scripts/tech-images.ts",
+    "export:tech": "node scripts/export-tech.mjs",
     "og": "node scripts/generate-og.ts",
     "predev": "npm run images",
     "dev": "vite",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "opentype.js": "^2.0.0",
+    "playwright": "^1.65.1",
     "sharp": "^0.35.5",
     "typescript": "^6.0.3",
     "vite": "^8.3.8"

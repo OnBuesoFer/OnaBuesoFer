@@ -1,5 +1,6 @@
 import { site } from '../config/site.ts';
 import { getProject } from '../config/projects.ts';
+import { getTech } from '../config/tech/index.ts';
 import { dictionaries } from '../config/i18n.ts';
 import { legal } from '../config/legal.ts';
 import { posterUrl } from './media.ts';
@@ -46,6 +47,10 @@ export function headFor(route: Route): HeadData {
       };
     }
   }
+  if (route.name === 'tech') {
+    const p = getTech(route.slug);
+    if (p) return { ...base, title: `${p.title} — ${p.category[lang]} · ${site.name}`, description: p.summary[lang], type: 'article', noindex: p.demo === true };
+  }
   if (route.name === 'services') {
     return { ...base, title: `${t.services.title} · ${site.name}`, description: t.services.description };
   }
@@ -59,7 +64,7 @@ export function headFor(route: Route): HeadData {
     const doc = legal[route.slug];
     return { ...base, title: `${doc.title[lang]} · ${site.name}`, description: doc.intro[lang] };
   }
-  if (route.name === 'notfound' || (route.name === 'project' && !getProject(route.slug))) {
+  if (route.name === 'notfound' || (route.name === 'project' && !getProject(route.slug)) || (route.name === 'tech' && !getTech(route.slug))) {
     return { ...base, title: `${t.notFound.title} · ${site.name}`, description: t.notFound.body, noindex: true };
   }
   return { ...base, title: site.seo.title, description: site.seo.description[lang] };

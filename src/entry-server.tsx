@@ -5,6 +5,7 @@ import { headFor, headHtml } from './lib/head.ts';
 import { parseRoute } from './lib/router.tsx';
 
 export { projects } from './config/projects.ts';
+export { techProjects } from './config/tech/index.ts';
 export { site } from './config/site.ts';
 export { LAB_SLUGS, LEGAL_SLUGS, SERVICES_SLUG, SERVICE_SLUGS } from './lib/router.tsx';
 
