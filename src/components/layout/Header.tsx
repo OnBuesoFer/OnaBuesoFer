@@ -81,7 +81,7 @@ export function Header() {
               <li>
                 <Link
                   href={href(routePath({ name: 'services', lang }))}
-                  className={`site-nav__link ${route.name === 'services' ? 'is-active' : ''}`}
+                  className={`site-nav__link ${route.name === 'services' || route.name === 'service' ? 'is-active' : ''}`}
                   aria-current={route.name === 'services' ? 'page' : undefined}
                   onClick={close}
                 >

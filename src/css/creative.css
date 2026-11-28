@@ -1,8 +1,8 @@
 /* ──────────────────────────────────────────────────────────────────
    04 — CREATIVE PROJECTS & EXPLORATION
    A small digital exhibition: editorial header + status strip, one
-   bespoke composition per project (dark "screen" for the game, paper
-   technical sheet for the blueprint) and discreet reserved slots.
+   bespoke composition per project (`layout` in config/creative.ts —
+   currently the blueprint's technical sheet) and discreet reserved slots.
    Hairlines only, brand palette only, motion is optional decoration.
    ────────────────────────────────────────────────────────────────── */
 
@@ -63,116 +63,6 @@
 .exh .exh__img, .exh .exh__img img { display: block; width: 100%; height: 100%; }
 .exh .exh__img img { object-fit: cover; }
 
-.lab__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-.lab__tags li {
-  padding: 0.35em 0.7em;
-  border: var(--hair) solid var(--line);
-  font-size: var(--fs-micro);
-  transition: border-color var(--t-fast), color var(--t-fast);
-}
-.lab__tags li:hover { border-color: var(--fg); }
-
-/* ── Exhibit: Designer Survival (dark screen) ────────────────────── */
-.exh--game {
-  row-gap: var(--stack-l);
-  padding: clamp(1rem, 0.4rem + 2.4vw, 3rem);
-  padding-bottom: 0;
-  overflow: hidden;
-  /* The game's own 24 px field, barely there */
-  background:
-    linear-gradient(rgb(5 217 145 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgb(5 217 145 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    var(--bg);
-}
-.exh__bar {
-  grid-column: 1 / -1;
-  display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap;
-  padding-bottom: var(--s-3);
-  border-bottom: var(--hair) solid var(--line);
-  color: var(--accent-ink);
-}
-.exh__screen {
-  grid-column: 1 / span 5; align-self: start; justify-self: center;
-  /* Portrait capture: never taller than the viewport */
-  width: min(100%, calc((100svh - 11rem) * 888 / 1334));
-}
-.exh__shot {
-  position: relative; display: block; width: 100%;
-  aspect-ratio: 888 / 1334;
-  overflow: hidden;
-  border: var(--hair) solid var(--line);
-  cursor: crosshair;
-  transition: transform var(--t-slow) var(--ease-out), border-color var(--t-base);
-}
-.exh__shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-.exh__shot .exh__img img { transition: transform var(--t-slow) var(--ease-out); image-rendering: pixelated; }
-.exh__shot:hover { border-color: var(--green); transform: translateY(-4px); }
-.exh__shot:hover .exh__img img { transform: scale(1.03); }
-/* Glitch: a sliced, offset copy of the same capture flashes on hover */
-.exh__glitch { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
-.exh__shot:hover .exh__glitch, .exh__shot:focus-visible .exh__glitch { animation: exh-glitch 700ms steps(1, end) 1; }
-@keyframes exh-glitch {
-  0%   { opacity: 0.9; clip-path: inset(8% 0 78% 0); transform: translateX(-8px); }
-  20%  { opacity: 0.9; clip-path: inset(46% 0 40% 0); transform: translateX(10px); }
-  40%  { opacity: 0.9; clip-path: inset(70% 0 18% 0); transform: translateX(-5px); }
-  60%  { opacity: 0.9; clip-path: inset(22% 0 66% 0); transform: translateX(6px); }
-  80%  { opacity: 0.6; clip-path: inset(58% 0 30% 0); transform: translateX(-3px); }
-  100% { opacity: 0; }
-}
-/* CRT scanlines + a slow rolling band */
-.exh__scan {
-  position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px);
-}
-.exh__scan::after {
-  content: ''; position: absolute; left: 0; right: 0; top: -30%; height: 30%;
-  background: linear-gradient(to bottom, transparent, rgb(5 217 145 / 0.07), transparent);
-  animation: exh-roll 7s linear infinite;
-}
-@keyframes exh-roll { to { transform: translateY(440%); } }
-.exh__corners {
-  position: absolute; inset: 10px; pointer-events: none;
-  --c: var(--green);
-  background:
-    linear-gradient(var(--c), var(--c)) 0 0 / 14px 1px, linear-gradient(var(--c), var(--c)) 0 0 / 1px 14px,
-    linear-gradient(var(--c), var(--c)) 100% 0 / 14px 1px, linear-gradient(var(--c), var(--c)) 100% 0 / 1px 14px,
-    linear-gradient(var(--c), var(--c)) 0 100% / 14px 1px, linear-gradient(var(--c), var(--c)) 0 100% / 1px 14px,
-    linear-gradient(var(--c), var(--c)) 100% 100% / 14px 1px, linear-gradient(var(--c), var(--c)) 100% 100% / 1px 14px;
-  background-repeat: no-repeat;
-}
-.exh__press {
-  position: absolute; left: 50%; bottom: 14%;
-  display: inline-flex; align-items: center; gap: var(--s-2);
-  padding: 0.6em 1em;
-  background: var(--deep); color: var(--paper);
-  border: var(--hair) solid var(--green);
-  transform: translateX(-50%);
-  transition: background-color var(--t-fast) var(--ease-step), color var(--t-fast) var(--ease-step);
-}
-.exh__press .px { animation: lab-blink 1.2s var(--ease-step) infinite; }
-.exh__shot:hover .exh__press, .exh__shot:focus-visible .exh__press { background: var(--green); color: var(--ink); }
-.exh__shot:hover .exh__press .px, .exh__shot:focus-visible .exh__press .px { background: var(--ink); }
-
-.exh__body {
-  grid-column: 7 / -1; align-self: center;
-  display: grid; justify-items: start; gap: var(--stack-m);
-}
-.exh__cta { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
-.exh--game .btn { --btn-bg: var(--paper); --btn-fg: var(--ink); }
-
-/* Ticker of in-game messages */
-.exh__ticker {
-  grid-column: 1 / -1;
-  margin-inline: calc(-1 * clamp(1rem, 0.4rem + 2.4vw, 3rem));
-  border-top: var(--hair) solid var(--line);
-  overflow: hidden;
-  color: var(--muted);
-}
-.exh__ticker-track { display: flex; width: max-content; animation: exh-ticker 48s linear infinite; }
-.exh--game:hover .exh__ticker-track { animation-play-state: paused; }
-.exh__ticker-run { display: flex; flex: none; padding-block: var(--s-4); }
-.exh__ticker-run > span { display: inline-flex; align-items: center; gap: var(--s-4); padding-right: var(--s-4); white-space: nowrap; }
-@keyframes exh-ticker { to { transform: translateX(-50%); } }
 
 /* ── Exhibit: System Blueprint (technical sheet on paper) ────────── */
 .exh--plan { row-gap: var(--stack-l); }
@@ -255,7 +145,7 @@
 
 /* ── Reserved slots ──────────────────────────────────────────────── */
 .lab__next {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gutter);
   margin-top: var(--stack-xl);
 }
 .lab__slot {
@@ -290,8 +180,6 @@
 @media (max-width: 1023px) {
   .lab__intro { grid-column: 1 / span 8; }
   .lab__status { grid-column: 1 / -1; }
-  .exh__screen { grid-column: 1 / span 6; }
-  .exh__body { grid-column: 7 / -1; }
   .exh__text { grid-column: 1 / span 8; }
   .exh__plate { grid-column: 1 / -1; }
   .exh__specs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -309,10 +197,6 @@
   }
   .lab__cell + .lab__cell { border-top: var(--hair) solid var(--line); }
 
-  /* The dark screen bleeds to the viewport edges */
-  .exh--game { margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); row-gap: var(--stack-m); }
-  .exh__ticker { margin-inline: calc(-1 * var(--margin)); }
-  .exh__screen { width: min(100%, 20rem); justify-self: center; }
   .exh__specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exh__specs > div:nth-child(n + 2) { padding-left: 0; border-left: 0; }
   .exh__specs > div:nth-child(even) { padding-left: var(--s-4); border-left: var(--hair) solid var(--line); }
@@ -324,8 +208,6 @@
 
 /* Decoration stops entirely when motion is reduced */
 @media (prefers-reduced-motion: reduce) {
-  .exh__ticker-track, .exh__sweep, .exh__scan::after, .lab__blink, .lab__caret, .exh__press .px { animation: none; }
+  .lab__blink, .lab__caret { animation: none; }
   .exh__sweep { display: none; }
-  .exh__shot:hover .exh__glitch { animation: none; }
-  .exh__shot:hover { transform: none; }
 }

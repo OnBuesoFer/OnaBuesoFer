@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,6 +13,23 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <!--app-head-->
+    <script>
+      // Language rule (runs before anything renders):
+      // Spanish is the default. A new session ALWAYS starts in Spanish, even when
+      // it opens an English (/en/…) address. Switching to English with the
+      // language selector later in the session is respected. The browser's own
+      // language setting is never used.
+      (function () {
+        try {
+          if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+          var started = sessionStorage.getItem('ona-session');
+          sessionStorage.setItem('ona-session', '1');
+          if (started) return;
+          var m = location.pathname.match(/^(\/(?:[^/]+\/)?)en(\/.*)?$/);
+          if (m) location.replace(m[1] + (m[2] ? m[2].slice(1) : '') + location.search + location.hash);
+        } catch (e) { /* storage unavailable: the URL decides */ }
+      })();
+    </script>
     <script>
       // Progressive enhancement flags (runs before first paint):
       // .js enables reveal animations; .no-intro skips the intro on repeat visits / reduced motion.

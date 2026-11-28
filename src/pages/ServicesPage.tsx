@@ -52,7 +52,9 @@ export function ServicesPage() {
                 <span key={i} className={`svc-intro__line svc-intro__line--${i}`}>{i === 1 ? <em>{line}</em> : line} </span>
               ))}
             </h1>
-            <p className="svc-intro__body reveal">{l(servicesPage.intro.body)}</p>
+            <div className="svc-intro__body reveal">
+              {servicesPage.intro.body[lang].map((p, i) => <p key={i}>{p}</p>)}
+            </div>
             <div className="svc-intro__aside reveal">
               <p className="label label--muted">{s.intro.complementary}</p>
               <ul className="svc-intro__chips">
@@ -79,6 +81,13 @@ export function ServicesPage() {
               <div className="service__media">
                 {sv.media.map((m, j) => <MediaSlot key={j} slot={m} className={`service__slot service__slot--${j}`} />)}
               </div>
+              {sv.page && (
+                <div className="service__more reveal">
+                  <Link href={href(routePath({ name: 'service', lang, slug: sv.page }))} className="btn btn--ghost">
+                    {s.seeMore} <span className="btn__arrow"><Icon name="arrow-right" size={16} /></span>
+                  </Link>
+                </div>
+              )}
               <div className="service__offer">
                 <p className="service__offer-label label label--muted">{s.services.offer}</p>
                 <ol className="service__list">

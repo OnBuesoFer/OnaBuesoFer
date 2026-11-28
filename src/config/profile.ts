@@ -48,14 +48,13 @@ export const awards: AwardItem[] = [
   {
     name: 'Jocs Florals',
     detail: {
-      en: 'Award in Photography — secondary education',
+      en: 'Award in Photography secondary education',
       es: 'Premio de Fotografía — educación secundaria',
     },
   },
   {
     name: 'Escola Llotja',
-    detail: { en: 'Recognition in Illustration', es: 'Reconocimiento en Ilustración' },
-    toConfirm: { en: 'Exact name of the recognition', es: 'Nombre exacto del reconocimiento' },
+    detail: { en: 'Nomination in Illustration', es: 'Nominación en Ilustración' },
   },
 ];
 

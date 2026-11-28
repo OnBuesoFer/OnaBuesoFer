@@ -1,6 +1,6 @@
 /**
- * Minimal client router (History API). Two route types are all this site
- * needs, so a routing library would only add weight. The same parser runs
+ * Minimal client router (History API). A handful of route types is all this
+ * site needs, so a routing library would only add weight. The same parser runs
  * at build time to pre-render every route to static HTML.
  */
 import {
@@ -14,11 +14,15 @@ export type Route =
   | { name: 'project'; lang: Lang; slug: string }
   | { name: 'legal'; lang: Lang; slug: LegalSlug }
   | { name: 'services'; lang: Lang }
+  | { name: 'service'; lang: Lang; slug: ServiceSlug }
   | { name: 'notfound'; lang: Lang };
 
 export const LEGAL_SLUGS = ['privacy', 'legal-notice'] as const;
 export const SERVICES_SLUG = 'projects-services';
 export type LegalSlug = (typeof LEGAL_SLUGS)[number];
+/** Sub-pages of Projects & Services (e.g. /projects-services/photography/). */
+export const SERVICE_SLUGS = ['photography'] as const;
+export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // '' or '/repo'
 
@@ -32,10 +36,14 @@ function stripBase(pathname: string): string {
 
 export function parseRoute(pathname: string): Route {
   const parts = stripBase(pathname).split('/').filter(Boolean);
-  let lang: Lang = 'en';
-  if (parts[0] === 'es') { lang = 'es'; parts.shift(); }
+  // Spanish is the default language and lives at the plain URLs;
+  // English lives under /en/. Legacy /es/ URLs are still understood.
+  let lang: Lang = 'es';
+  if (parts[0] === 'en') { lang = 'en'; parts.shift(); }
+  else if (parts[0] === 'es') parts.shift();
   if (parts.length === 0) return { name: 'home', lang };
   if (parts.length === 1 && parts[0] === SERVICES_SLUG) return { name: 'services', lang };
+  if (parts.length === 2 && parts[0] === SERVICES_SLUG && (SERVICE_SLUGS as readonly string[]).includes(parts[1]!)) return { name: 'service', lang, slug: parts[1] as ServiceSlug };
   if (parts.length === 1 && (LEGAL_SLUGS as readonly string[]).includes(parts[0]!)) return { name: 'legal', lang, slug: parts[0] as LegalSlug };
   if (parts.length === 2 && parts[0] === 'work' && parts[1]) return { name: 'project', lang, slug: parts[1] };
   return { name: 'notfound', lang };
@@ -43,10 +51,11 @@ export function parseRoute(pathname: string): Route {
 
 /** Path (without base) for a route — used for hrefs, canonical URLs and the sitemap. */
 export function routePath(r: Route): string {
-  const prefix = r.lang === 'es' ? '/es' : '';
+  const prefix = r.lang === 'en' ? '/en' : '';
   if (r.name === 'project') return `${prefix}/work/${r.slug}/`;
   if (r.name === 'legal') return `${prefix}/${r.slug}/`;
   if (r.name === 'services') return `${prefix}/${SERVICES_SLUG}/`;
+  if (r.name === 'service') return `${prefix}/${SERVICES_SLUG}/${r.slug}/`;
   return `${prefix}/`;
 }
 

@@ -19,6 +19,7 @@ interface ServerModule {
   projects: { slug: string }[];
   LEGAL_SLUGS: readonly string[];
   SERVICES_SLUG: string;
+  SERVICE_SLUGS: readonly string[];
   site: { url: string };
 }
 
@@ -28,16 +29,19 @@ const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 // read it back from the client entry URL so the two can never disagree.
 const BASE = /<script[^>]+src="([^"]*?)assets\//.exec(template)?.[1] ?? '/';
 
-const routes = ['/', '/es/'];
-for (const p of mod.projects) routes.push(`/work/${p.slug}/`, `/es/work/${p.slug}/`);
-for (const slug of mod.LEGAL_SLUGS) routes.push(`/${slug}/`, `/es/${slug}/`);
-routes.push(`/${mod.SERVICES_SLUG}/`, `/es/${mod.SERVICES_SLUG}/`);
+// Spanish (default) at the plain paths, English under /en/.
+const esRoutes = ['/'];
+for (const p of mod.projects) esRoutes.push(`/work/${p.slug}/`);
+for (const slug of mod.LEGAL_SLUGS) esRoutes.push(`/${slug}/`);
+esRoutes.push(`/${mod.SERVICES_SLUG}/`);
+for (const slug of mod.SERVICE_SLUGS) esRoutes.push(`/${mod.SERVICES_SLUG}/${slug}/`);
+const routes = [...esRoutes, ...esRoutes.map((r) => `/en${r}`)];
 
 function page(route: string): string {
   const url = BASE.replace(/\/$/, '') + route;
   const { html, head, lang } = mod.render(url, BASE);
   return template
-    .replace('<html lang="en">', `<html lang="${lang}">`)
+    .replace('<html lang="es">', `<html lang="${lang}">`)
     .replace('<!--app-head-->', head)
     .replace('<!--app-html-->', html);
 }
@@ -48,6 +52,22 @@ for (const route of routes) {
   writeFileSync(file, page(route));
 }
 writeFileSync(join(DIST, '404.html'), page('/404/'));
+
+// Legacy Spanish URLs (/es/…, used before Spanish became the default) keep
+// working: each one redirects to its new address.
+for (const r of esRoutes) {
+  const target = `${BASE.replace(/\/$/, '')}${r}`;
+  const file = join(DIST, 'es', r, 'index.html');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(
+    file,
+    `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title>` +
+      `<meta name="robots" content="noindex"><link rel="canonical" href="${target}">` +
+      `<meta http-equiv="refresh" content="0; url=${target}">` +
+      `<script>location.replace(${JSON.stringify(target)} + location.hash)</script></head>` +
+      `<body><a href="${target}">${target}</a></body></html>`,
+  );
+}
 
 // Sitemap + robots — only meaningful with an absolute SITE_URL.
 const siteUrl = (process.env.SITE_URL || mod.site.url || '').replace(/\/$/, '');

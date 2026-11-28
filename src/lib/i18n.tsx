@@ -2,7 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { dictionaries, type Dict } from '../config/i18n.ts';
 import type { Lang, Localized } from '../types/content.ts';
 
-const LangContext = createContext<Lang>('en');
+const LangContext = createContext<Lang>('es');
 
 export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
   return <LangContext.Provider value={lang}>{children}</LangContext.Provider>;

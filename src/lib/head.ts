@@ -27,7 +27,7 @@ export function headFor(route: Route): HeadData {
   const base = {
     lang,
     path: routePath(route),
-    alternates: (['en', 'es'] as const).map((l) => ({ lang: l, path: routePath({ ...route, lang: l } as Route) })),
+    alternates: (['es', 'en'] as const).map((l) => ({ lang: l, path: routePath({ ...route, lang: l } as Route) })),
     image: `/${site.seo.ogImage}`,
     imageAlt: `${site.name} — ${site.title}`,
     type: 'website' as const,
@@ -48,6 +48,9 @@ export function headFor(route: Route): HeadData {
   }
   if (route.name === 'services') {
     return { ...base, title: `${t.services.title} · ${site.name}`, description: t.services.description };
+  }
+  if (route.name === 'service') {
+    return { ...base, title: `${t.services.photo.eyebrow} · ${t.services.title} · ${site.name}`, description: t.services.photo.description };
   }
   if (route.name === 'legal') {
     const doc = legal[route.slug];

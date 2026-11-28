@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { projects } from '../src/config/projects.ts';
-import { services, workCategories } from '../src/config/services.ts';
+import { photographyPage, services, workCategories } from '../src/config/services.ts';
 import { creativeProjects } from '../src/config/creative.ts';
 import { graphicProjects } from '../src/config/graphic.ts';
 import type { ProjectImage } from '../src/types/content.ts';
@@ -33,6 +33,9 @@ const images: ProjectImage[] = [
   ...workCategories.flatMap((c) => c.projects.flatMap((p) => (p.image ? [p.image] : []))),
   ...creativeProjects.flatMap((p) => (p.image ? [p.image] : [])),
   ...graphicProjects.flatMap((p) => p.images),
+  ...photographyPage.sport.images,
+  ...photographyPage.weddings.images,
+  ...photographyPage.landscape.images,
 ];
 
 const fresh = (out: string, src: string) => existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs;

@@ -1,7 +1,5 @@
 import { useRef, type PointerEvent } from 'react';
 import { SLOTS, creativeProjects, type CreativeProject } from '../../config/creative.ts';
-import { MESSAGES } from '../../js/game/messages.ts';
-import { useGame } from '../../lib/game.tsx';
 import { useL, useLang, useT } from '../../lib/i18n.tsx';
 import { Link, href, routePath } from '../../lib/router.tsx';
 import { Icon } from '../ui/Icon.tsx';
@@ -58,7 +56,7 @@ export function CreativeProjects({ index }: { index: string }) {
         <ol className="lab__list">
           {creativeProjects.map((p, i) => (
             <li key={p.id} className="lab__item">
-              {p.layout === 'game' ? <GameExhibit project={p} n={i + 1} /> : <BlueprintExhibit project={p} n={i + 1} />}
+              <BlueprintExhibit project={p} n={i + 1} />
             </li>
           ))}
         </ol>
@@ -81,69 +79,6 @@ export function CreativeProjects({ index }: { index: string }) {
         )}
       </div>
     </section>
-  );
-}
-
-function Tags({ project }: { project: CreativeProject }) {
-  const l = useL();
-  const t = useT();
-  return (
-    <ul className="lab__tags" aria-label={t.creative.tags}>
-      {project.tags.map((tag) => <li key={tag.en} className="label">{l(tag)}</li>)}
-    </ul>
-  );
-}
-
-/** Exhibit — Designer Survival: a dark "screen" with the real capture and a way in. */
-function GameExhibit({ project: p, n }: { project: CreativeProject; n: number }) {
-  const t = useT();
-  const l = useL();
-  const game = useGame();
-  const c = t.creative;
-  const [first, ...rest] = p.title.split(' ');
-  const ticker = Object.values(MESSAGES);
-
-  return (
-    <article className="exh exh--game" data-tone="dark" aria-labelledby={`${p.id}-title`}>
-      <p className="exh__bar label" aria-hidden="true">
-        <span><span className="num">{pad(n)}</span> · {c.exhibit}</span>
-        <span className="label--muted">{l(p.type)}</span>
-      </p>
-
-      <div className="exh__screen reveal">
-        <button type="button" className="exh__shot" onClick={game.open} aria-haspopup="dialog" aria-label={`${c.play} — ${p.title}`}>
-          <ProjectPicture image={p.image} className="exh__img" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 80vw" />
-          <ProjectPicture image={p.image} className="exh__img exh__glitch" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 80vw" decorative />
-          <span className="exh__scan" aria-hidden="true" />
-          <span className="exh__corners" aria-hidden="true" />
-          <span className="exh__press label" aria-hidden="true"><span className="px" /> {c.play}</span>
-        </button>
-      </div>
-
-      <div className="exh__body">
-        <h3 id={`${p.id}-title`} className="exh__title display reveal">
-          {first}<br />{rest.join(' ')}
-        </h3>
-        <p className="exh__desc reveal">{l(p.description)}</p>
-        <Tags project={p} />
-        <div className="exh__cta reveal">
-          <button type="button" className="btn" onClick={game.open} aria-haspopup="dialog">
-            <Icon name="play" size={14} /> {c.play}
-          </button>
-          <span className="label label--muted">{c.playHint}</span>
-        </div>
-      </div>
-
-      <div className="exh__ticker" aria-hidden="true">
-        <div className="exh__ticker-track">
-          {[0, 1].map((k) => (
-            <span key={k} className="exh__ticker-run label">
-              {ticker.map((m) => <span key={m}>{m} <span className="px" /> </span>)}
-            </span>
-          ))}
-        </div>
-      </div>
-    </article>
   );
 }
 
@@ -194,7 +129,6 @@ function BlueprintExhibit({ project: p, n }: { project: CreativeProject; n: numb
             ))}
           </dl>
         )}
-        <Tags project={p} />
         <Link href={href(routePath({ name: 'home', lang }), 'top')} className="exh__link label link-u">
           {c.viewHero} <Icon name="arrow-ne" size={12} />
         </Link>
