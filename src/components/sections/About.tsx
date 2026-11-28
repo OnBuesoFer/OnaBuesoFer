@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useT } from '../../lib/i18n.tsx';
 import { SectionHead } from '../ui/SectionHead.tsx';
 import { ArtTechDiagram } from './ArtTechDiagram.tsx';
-import { Logo } from '../layout/Logo.tsx';
+import { ProjectPicture } from '../ui/ProjectPicture.tsx';
+import { aboutPhoto } from '../../config/profile.ts';
 
 export function About() {
   const t = useT();
@@ -18,11 +19,12 @@ export function About() {
 
         <div className="about__grid">
           <figure className="about__photo reveal">
-            {/* PHOTO PENDING — add a portrait to src/media/ and replace this block */}
-            <div className="about__photo-box">
-              <span className="about__photo-mark" aria-hidden="true"><Logo /></span>
-              <span className="pending">{t.about.photo}</span>
-            </div>
+            {/* Portrait — src/media/MY/OBF.jpeg (configured in src/config/profile.ts) */}
+            <ProjectPicture
+              image={aboutPhoto}
+              className="about__photo-img"
+              sizes="(min-width: 1024px) 22vw, (min-width: 768px) 32vw, 72vw"
+            />
           </figure>
 
           <div className="about__text">

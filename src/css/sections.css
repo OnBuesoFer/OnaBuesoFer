@@ -20,6 +20,9 @@
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
 }
 .about__photo-mark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 62%; opacity: 0.18; }
+/* Portrait: intrinsic proportions (9:16), never cropped; hairline frame like the other media */
+.about__photo-img { display: block; border: 1px solid var(--fg); background: var(--paper); }
+.about__photo-img img { display: block; width: 100%; height: auto; }
 .about__photo-mark .logo { width: 100%; height: auto; }
 .about__text { grid-column: 4 / span 7; display: grid; gap: var(--stack-s); align-content: start; }
 .about__lead { font-size: var(--fs-l); font-weight: 400; line-height: 1.12; letter-spacing: -0.02em; max-width: 30ch; margin-bottom: var(--stack-xs); }

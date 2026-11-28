@@ -13,6 +13,7 @@ import { projects } from '../src/config/projects.ts';
 import { photographyPage, services, workCategories } from '../src/config/services.ts';
 import { creativeProjects } from '../src/config/creative.ts';
 import { graphicProjects } from '../src/config/graphic.ts';
+import { aboutPhoto } from '../src/config/profile.ts';
 import type { ProjectImage } from '../src/types/content.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -36,6 +37,7 @@ const images: ProjectImage[] = [
   ...photographyPage.sport.images,
   ...photographyPage.weddings.images,
   ...photographyPage.landscape.images,
+  aboutPhoto,
 ];
 
 const fresh = (out: string, src: string) => existsSync(out) && statSync(out).mtimeMs >= statSync(src).mtimeMs;

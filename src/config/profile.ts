@@ -1,4 +1,19 @@
-import type { AwardItem, EducationItem, EventItem, ExperienceItem } from '../types/content.ts';
+import type { AwardItem, EducationItem, EventItem, ExperienceItem, ProjectImage } from '../types/content.ts';
+
+/**
+ * Portrait for 02 About. `file` is relative to src/media/projectes/ (the image
+ * pipeline's root), so '../MY/OBF.jpeg' points to src/media/MY/OBF.jpeg.
+ * Shown at its original 9:16 proportions — never cropped.
+ */
+export const aboutPhoto: ProjectImage = {
+  file: '../MY/OBF.jpeg',
+  width: 900,
+  height: 1600,
+  alt: {
+    en: 'Ona smiling, holding her 4YFN attendee badge.',
+    es: 'Ona sonriendo con su acreditación de asistente al 4YFN.',
+  },
+};
 
 /** Professional experience — only confirmed information. */
 export const experience: ExperienceItem[] = [
