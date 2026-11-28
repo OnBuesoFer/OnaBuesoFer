@@ -49,6 +49,9 @@ export function headFor(route: Route): HeadData {
   if (route.name === 'services') {
     return { ...base, title: `${t.services.title} · ${site.name}`, description: t.services.description };
   }
+  if (route.name === 'lab') {
+    return { ...base, title: `${t.taskflow.title} · Lab · ${site.name}`, description: t.taskflow.intro };
+  }
   if (route.name === 'service') {
     return { ...base, title: `${t.services.photo.eyebrow} · ${t.services.title} · ${site.name}`, description: t.services.photo.description };
   }

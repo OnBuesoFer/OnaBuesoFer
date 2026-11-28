@@ -211,3 +211,14 @@
   .lab__blink, .lab__caret { animation: none; }
   .exh__sweep { display: none; }
 }
+
+/* ── App exhibit (Lab experiment preview) ─────────────────────────── */
+.exh__demo { margin-top: var(--stack-s); justify-self: start; }
+.exh__app { display: block; border: 1px solid var(--fg); background: var(--paper); transition: border-color var(--t-base); }
+.exh__app:hover, .exh__app:focus-visible { border-color: var(--green); }
+.exh__app-bar { display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 var(--s-3); border-bottom: 1px solid var(--fg); }
+.exh__app-bar > span:not(.exh__app-url) { width: 8px; height: 8px; border: 1px solid var(--fg); }
+.exh__app-bar > span:first-child { background: var(--green); border-color: var(--green); }
+.exh__app-url { margin-left: var(--s-3); color: var(--muted); text-transform: lowercase; }
+.exh__app-view { display: block; padding: var(--s-4); }
+@media (min-width: 1024px) { .exh__app-view { padding: var(--s-5); } }

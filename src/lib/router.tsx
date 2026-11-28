@@ -15,6 +15,7 @@ export type Route =
   | { name: 'legal'; lang: Lang; slug: LegalSlug }
   | { name: 'services'; lang: Lang }
   | { name: 'service'; lang: Lang; slug: ServiceSlug }
+  | { name: 'lab'; lang: Lang; slug: LabSlug }
   | { name: 'notfound'; lang: Lang };
 
 export const LEGAL_SLUGS = ['privacy', 'legal-notice'] as const;
@@ -23,6 +24,9 @@ export type LegalSlug = (typeof LEGAL_SLUGS)[number];
 /** Sub-pages of Projects & Services (e.g. /projects-services/photography/). */
 export const SERVICE_SLUGS = ['photography'] as const;
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+/** Interactive experiments (e.g. /lab/taskflow/). */
+export const LAB_SLUGS = ['taskflow'] as const;
+export type LabSlug = (typeof LAB_SLUGS)[number];
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, ''); // '' or '/repo'
 
@@ -44,6 +48,7 @@ export function parseRoute(pathname: string): Route {
   if (parts.length === 0) return { name: 'home', lang };
   if (parts.length === 1 && parts[0] === SERVICES_SLUG) return { name: 'services', lang };
   if (parts.length === 2 && parts[0] === SERVICES_SLUG && (SERVICE_SLUGS as readonly string[]).includes(parts[1]!)) return { name: 'service', lang, slug: parts[1] as ServiceSlug };
+  if (parts.length === 2 && parts[0] === 'lab' && (LAB_SLUGS as readonly string[]).includes(parts[1]!)) return { name: 'lab', lang, slug: parts[1] as LabSlug };
   if (parts.length === 1 && (LEGAL_SLUGS as readonly string[]).includes(parts[0]!)) return { name: 'legal', lang, slug: parts[0] as LegalSlug };
   if (parts.length === 2 && parts[0] === 'work' && parts[1]) return { name: 'project', lang, slug: parts[1] };
   return { name: 'notfound', lang };
@@ -55,6 +60,7 @@ export function routePath(r: Route): string {
   if (r.name === 'project') return `${prefix}/work/${r.slug}/`;
   if (r.name === 'legal') return `${prefix}/${r.slug}/`;
   if (r.name === 'services') return `${prefix}/${SERVICES_SLUG}/`;
+  if (r.name === 'lab') return `${prefix}/lab/${r.slug}/`;
   if (r.name === 'service') return `${prefix}/${SERVICES_SLUG}/${r.slug}/`;
   return `${prefix}/`;
 }

@@ -20,6 +20,7 @@ interface ServerModule {
   LEGAL_SLUGS: readonly string[];
   SERVICES_SLUG: string;
   SERVICE_SLUGS: readonly string[];
+  LAB_SLUGS: readonly string[];
   site: { url: string };
 }
 
@@ -35,6 +36,7 @@ for (const p of mod.projects) esRoutes.push(`/work/${p.slug}/`);
 for (const slug of mod.LEGAL_SLUGS) esRoutes.push(`/${slug}/`);
 esRoutes.push(`/${mod.SERVICES_SLUG}/`);
 for (const slug of mod.SERVICE_SLUGS) esRoutes.push(`/${mod.SERVICES_SLUG}/${slug}/`);
+for (const slug of mod.LAB_SLUGS) esRoutes.push(`/lab/${slug}/`);
 const routes = [...esRoutes, ...esRoutes.map((r) => `/en${r}`)];
 
 function page(route: string): string {

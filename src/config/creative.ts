@@ -24,42 +24,37 @@ export interface CreativeSpec {
 
 export interface CreativeProject {
   id: string;
-  /** Which composition renders it (see components/sections/CreativeProjects.tsx). */
-  layout: 'blueprint';
+  /** Which composition renders it (see components/sections/CreativeProjects.tsx).
+   *  'app' shows a live, read-only preview of an interactive Lab experiment. */
+  layout: 'blueprint' | 'app';
   title: string;
   type: Localized;
   description: Localized & { draft?: boolean };
-  image: ProjectImage;
+  /** Plate image (blueprint layout). */
+  image?: ProjectImage;
+  /** Lab experiment slug for the 'app' layout (/lab/<slug>/). */
+  demo?: 'taskflow';
   /** Short technical facts shown as a spec sheet. */
   specs?: CreativeSpec[];
 }
 
 export const creativeProjects: CreativeProject[] = [
   {
-    id: 'system-blueprint',
-    layout: 'blueprint',
-    title: 'System Blueprint',
-    type: { en: 'Digital art / Visual exploration', es: 'Arte digital / Exploración visual' },
+    id: 'taskflow',
+    layout: 'app',
+    title: 'Task Flow',
+    type: { en: 'Web app / Interactive prototype', es: 'Web app / Prototipo interactivo' },
     description: {
-      en: 'The drawing behind the home page: a small application infrastructure laid out like an architectural plan. Client, load balancer, APIs and an SQL table, joined by orthogonal routes and a code matrix that quantizes the grid into interface cells.',
-      es: 'El dibujo que hay detrás de la portada: una pequeña infraestructura de aplicación trazada como un plano de arquitectura. Cliente, balanceador, APIs y una tabla SQL, unidos por rutas ortogonales y una matriz de código que cuantiza la retícula en celdas de interfaz.',
+      en: 'A small kanban board to organise work from idea to done: write a task, tag it as design, development or research, and move it across three columns by dragging or with the arrow buttons. Progress updates live and the board is saved in the browser.',
+      es: 'Un pequeño tablero kanban para organizar el trabajo de la idea a terminado: escribe una tarea, etiquétala como diseño, desarrollo o investigación y muévela por tres columnas arrastrando o con los botones de flecha. El progreso se actualiza al momento y el tablero se guarda en el navegador.',
       draft: true,
     },
-    image: {
-      file: 'Creative_SystemBlueprint.png',
-      width: 1680,
-      height: 1260,
-      alt: {
-        en: 'System blueprint: app client, load balancer, two API servers, an SQL table, firewall, core switch and server rack joined by orthogonal lines, with a block of binary cells.',
-        es: 'Plano de sistema: cliente, balanceador, dos servidores API, una tabla SQL, firewall, switch y rack de servidores unidos por líneas ortogonales, con un bloque de celdas binarias.',
-      },
-    },
-    // Facts taken from src/js/blueprint/blueprint.ts (CELL, NODES, EDGES).
+    demo: 'taskflow',
     specs: [
-      { label: { en: 'Medium', es: 'Medio' }, value: 'Canvas 2D' },
-      { label: { en: 'Grid', es: 'Retícula' }, value: '24 px' },
-      { label: { en: 'Nodes', es: 'Nodos' }, value: '08' },
-      { label: { en: 'Routes', es: 'Rutas' }, value: '09' },
+      { label: { en: 'Tool', es: 'Herramienta' }, value: 'Figma' },
+      { label: { en: 'Columns', es: 'Columnas' }, value: '03' },
+      { label: { en: 'Interaction', es: 'Interacción' }, value: 'Drag & drop' },
+      { label: { en: 'Storage', es: 'Guardado' }, value: 'localStorage' },
     ],
   },
 ];

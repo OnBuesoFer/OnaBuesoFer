@@ -14,6 +14,7 @@ import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { LegalPage } from './pages/LegalPage.tsx';
 import { ServicesPage } from './pages/ServicesPage.tsx';
 import { PhotographyPage } from './pages/PhotographyPage.tsx';
+import { TaskFlowPage } from './pages/TaskFlowPage.tsx';
 
 export function App({ initialPath }: { initialPath: string }) {
   return (
@@ -52,6 +53,7 @@ function Frame() {
     route.name === 'project' ? <ProjectPage key={route.slug} slug={route.slug} /> :
     route.name === 'services' ? <ServicesPage /> :
     route.name === 'service' ? <PhotographyPage /> :
+    route.name === 'lab' ? <TaskFlowPage /> :
     route.name === 'legal' ? <LegalPage key={route.slug} slug={route.slug} /> :
     <NotFoundPage />;
 
